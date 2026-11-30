@@ -147,6 +147,7 @@ add_library(sead OBJECT
   include/math/seadQuat.hpp
   include/math/seadQuatCalcCommon.h
   include/math/seadQuatCalcCommon.hpp
+  include/math/seadSphere.h
   include/math/seadVector.h
   include/math/seadVector.hpp
   include/math/seadVectorCalcCommon.h
