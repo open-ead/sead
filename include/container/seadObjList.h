@@ -173,6 +173,37 @@ public:
         T* mPtr;
     };
 
+    class robustIterator
+    {
+    public:
+        explicit robustIterator(T* ptr)
+            : mPtr{ptr},
+              mNextNode{static_cast<ListNode*>(PtrUtil::addOffset(ptr, Node::getListNodeOffset()))
+                            ->next()}
+        {
+        }
+        bool operator==(const robustIterator& other) const { return mPtr == other.mPtr; }
+        bool operator!=(const robustIterator& other) const { return !operator==(other); }
+        robustIterator& operator++()
+        {
+            mPtr = static_cast<T*>(PtrUtil::addOffset(mNextNode, -Node::getListNodeOffset()));
+            mNextNode = mNextNode->next();
+            return *this;
+        }
+        T& operator*() const { return *mPtr; }
+        T* operator->() const { return mPtr; }
+
+    private:
+        T* mPtr;
+        ListNode* mNextNode;
+    };
+
+    robustIterator robustBegin() const { return robustIterator(listNodeToObj(mStartEnd.next())); }
+    robustIterator robustEnd() const
+    {
+        return robustIterator(listNodeToObj(const_cast<ListNode*>(&mStartEnd)));
+    }
+
     iterator begin() const { return iterator(listNodeToObj(mStartEnd.next())); }
     iterator end() const { return iterator(listNodeToObj(const_cast<ListNode*>(&mStartEnd))); }
     iterator begin(T* ptr) const { return iterator(ptr); }
@@ -237,9 +268,7 @@ public:
     void freeBuffer() = delete;
 
 private:
-    std::aligned_storage_t<ObjList<T>::calculateWorkBufferSize(N),
-                           std::max(alignof(T), alignof(T*))>
-        mWork;
+    u8 mWork[ObjList<T>::calculateWorkBufferSize(N)];
 };
 
 }  // namespace sead
