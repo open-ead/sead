@@ -19,9 +19,9 @@ public:
         if (u32(idx) < N)
             return mBuffer[idx];
 #ifdef MATCHING_HACK_NX_CLANG
-            // Force __LINE__ to be an odd number that cannot be encoded as an immediate for ORR.
-            // Otherwise, LLVM's register coalescer can get rid of too many register copies,
-            // which messes up register allocation.
+        // Force __LINE__ to be an odd number that cannot be encoded as an immediate for ORR.
+        // Otherwise, LLVM's register coalescer can get rid of too many register copies,
+        // which messes up register allocation.
 #line 44
 #endif
         SEAD_ASSERT_MSG(false, "range over [0, %d) : %d", N, idx);
@@ -33,9 +33,9 @@ public:
         if (u32(idx) < N)
             return mBuffer[idx];
 #ifdef MATCHING_HACK_NX_CLANG
-            // Force __LINE__ to be an even number that can be encoded as an immediate for ORR.
-            // Otherwise, LLVM's register coalescer can fail to get rid of some register copies,
-            // which messes up register allocation.
+        // Force __LINE__ to be an even number that can be encoded as an immediate for ORR.
+        // Otherwise, LLVM's register coalescer can fail to get rid of some register copies,
+        // which messes up register allocation.
 #line 59
 #endif
         SEAD_ASSERT_MSG(false, "range over [0, %d) : %d", N, idx);
@@ -231,7 +231,7 @@ constexpr SafeArray<std::remove_cv_t<T>, N> to_array_impl(T (&a)[N], std::index_
 }
 
 template <class T, std::size_t N, std::size_t... I>
-constexpr SafeArray<std::remove_cv_t<T>, N> to_array_impl(T(&&a)[N], std::index_sequence<I...>)
+constexpr SafeArray<std::remove_cv_t<T>, N> to_array_impl(T (&&a)[N], std::index_sequence<I...>)
 {
     return {{std::move(a[I])...}};
 }
@@ -246,7 +246,7 @@ constexpr sead::SafeArray<std::remove_cv_t<T>, N> toArray(T (&a)[N])
 
 // Implementation of C++20 std::to_array for sead::SafeArray.
 template <class T, std::size_t N>
-constexpr sead::SafeArray<std::remove_cv_t<T>, N> toArray(T(&&a)[N])
+constexpr sead::SafeArray<std::remove_cv_t<T>, N> toArray(T (&&a)[N])
 {
     return detail::to_array_impl(std::move(a), std::make_index_sequence<N>{});
 }

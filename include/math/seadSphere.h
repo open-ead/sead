@@ -5,7 +5,8 @@
 namespace sead
 {
 template <typename T>
-class Sphere {
+class Sphere
+{
 public:
     using ValueType = decltype(T::x);
 
