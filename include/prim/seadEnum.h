@@ -50,7 +50,10 @@ private:
          * allow construction from a const volatile NAME. */                                       \
         struct CvRef                                                                               \
         {                                                                                          \
-            const NAME& asRef() const { return const_cast<const NAME&>(cvref); }                   \
+            const NAME& asRef() const                                                              \
+            {                                                                                      \
+                return const_cast<const NAME&>(cvref);                                             \
+            }                                                                                      \
                                                                                                    \
             bool is_cv;                                                                            \
             const volatile NAME& cvref;                                                            \
@@ -65,9 +68,15 @@ private:
         /* This must be user-defined for correct codegen of static constructors. */                \
         NAME() : mIdx(0) {}                                                                        \
         /* NOLINTNEXTLINE(google-explicit-constructor,cppcoreguidelines-pro-type-member-init) */   \
-        NAME(ValueType value) { setRelativeIndex(value); }                                         \
+        NAME(ValueType value)                                                                      \
+        {                                                                                          \
+            setRelativeIndex(value);                                                               \
+        }                                                                                          \
         /* NOLINTNEXTLINE(google-explicit-constructor,cppcoreguidelines-pro-type-member-init) */   \
-        NAME(int idx) { setRelativeIndex(idx); }                                                   \
+        NAME(int idx)                                                                              \
+        {                                                                                          \
+            setRelativeIndex(idx);                                                                 \
+        }                                                                                          \
         NAME(const NAME& other) = default;                                                         \
                                                                                                    \
         NAME& operator=(const NAME& other) = default;                                              \
@@ -87,22 +96,55 @@ private:
             return *this;                                                                          \
         }                                                                                          \
                                                                                                    \
-        bool operator==(const NAME& rhs) const { return mIdx == rhs.mIdx; }                        \
-        bool operator!=(const NAME& rhs) const { return mIdx != rhs.mIdx; }                        \
+        bool operator==(const NAME& rhs) const                                                     \
+        {                                                                                          \
+            return mIdx == rhs.mIdx;                                                               \
+        }                                                                                          \
+        bool operator!=(const NAME& rhs) const                                                     \
+        {                                                                                          \
+            return mIdx != rhs.mIdx;                                                               \
+        }                                                                                          \
                                                                                                    \
-        bool operator==(ValueType value) const { return ValueType(mIdx) == value; }                \
-        bool operator==(ValueType value) const volatile { return ValueType(mIdx) == value; }       \
+        bool operator==(ValueType value) const                                                     \
+        {                                                                                          \
+            return ValueType(mIdx) == value;                                                       \
+        }                                                                                          \
+        bool operator==(ValueType value) const volatile                                            \
+        {                                                                                          \
+            return ValueType(mIdx) == value;                                                       \
+        }                                                                                          \
                                                                                                    \
-        bool operator!=(ValueType value) const { return ValueType(mIdx) != value; }                \
-        bool operator!=(ValueType value) const volatile { return ValueType(mIdx) != value; }       \
+        bool operator!=(ValueType value) const                                                     \
+        {                                                                                          \
+            return ValueType(mIdx) != value;                                                       \
+        }                                                                                          \
+        bool operator!=(ValueType value) const volatile                                            \
+        {                                                                                          \
+            return ValueType(mIdx) != value;                                                       \
+        }                                                                                          \
                                                                                                    \
-        ValueType value() const { return static_cast<ValueType>(mIdx); }                           \
-        ValueType value() const volatile { return static_cast<ValueType>(mIdx); }                  \
+        ValueType value() const                                                                    \
+        {                                                                                          \
+            return static_cast<ValueType>(mIdx);                                                   \
+        }                                                                                          \
+        ValueType value() const volatile                                                           \
+        {                                                                                          \
+            return static_cast<ValueType>(mIdx);                                                   \
+        }                                                                                          \
         /* XXX: Bafflingly, there is no purely const-qualified version of operator int().  */      \
         /* This leads to suboptimal codegen in many places. */                                     \
-        operator int() const volatile { return value(); }                                          \
-        operator CvRef() const { return {false, *this}; }                                          \
-        operator CvRef() const volatile { return {true, *this}; }                                  \
+        operator int() const volatile                                                              \
+        {                                                                                          \
+            return value();                                                                        \
+        }                                                                                          \
+        operator CvRef() const                                                                     \
+        {                                                                                          \
+            return {false, *this};                                                                 \
+        }                                                                                          \
+        operator CvRef() const volatile                                                            \
+        {                                                                                          \
+            return {true, *this};                                                                  \
+        }                                                                                          \
                                                                                                    \
         bool fromText(const sead::SafeString& name)                                                \
         {                                                                                          \
@@ -116,12 +158,27 @@ private:
             }                                                                                      \
             return false;                                                                          \
         }                                                                                          \
-        const char* text() const { return text(mIdx); }                                            \
-        const char* text() const volatile { return text(mIdx); }                                   \
-        static const char* text(int idx) { return text_(idx); }                                    \
+        const char* text() const                                                                   \
+        {                                                                                          \
+            return text(mIdx);                                                                     \
+        }                                                                                          \
+        const char* text() const volatile                                                          \
+        {                                                                                          \
+            return text(mIdx);                                                                     \
+        }                                                                                          \
+        static const char* text(int idx)                                                           \
+        {                                                                                          \
+            return text_(idx);                                                                     \
+        }                                                                                          \
                                                                                                    \
-        int getRelativeIndex() const { return mIdx; }                                              \
-        int getRelativeIndex() const volatile { return mIdx; }                                     \
+        int getRelativeIndex() const                                                               \
+        {                                                                                          \
+            return mIdx;                                                                           \
+        }                                                                                          \
+        int getRelativeIndex() const volatile                                                      \
+        {                                                                                          \
+            return mIdx;                                                                           \
+        }                                                                                          \
         void setRelativeIndex(int idx)                                                             \
         {                                                                                          \
             SEAD_ASSERT_MSG(u32(idx) < u32(size()), "range over: %d, [%d - %d)", idx, 0, size());  \
@@ -133,20 +190,44 @@ private:
             mIdx = idx;                                                                            \
         }                                                                                          \
                                                                                                    \
-        const char* getTypeText() const { return #NAME; }                                          \
-        const char* getTypeText() const volatile { return #NAME; }                                 \
-        constexpr static int size() { return cCount; }                                             \
-        constexpr static int getSize() { return size(); }                                          \
-        constexpr static int getLastIndex() { return size() - 1; }                                 \
+        const char* getTypeText() const                                                            \
+        {                                                                                          \
+            return #NAME;                                                                          \
+        }                                                                                          \
+        const char* getTypeText() const volatile                                                   \
+        {                                                                                          \
+            return #NAME;                                                                          \
+        }                                                                                          \
+        constexpr static int size()                                                                \
+        {                                                                                          \
+            return cCount;                                                                         \
+        }                                                                                          \
+        constexpr static int getSize()                                                             \
+        {                                                                                          \
+            return size();                                                                         \
+        }                                                                                          \
+        constexpr static int getLastIndex()                                                        \
+        {                                                                                          \
+            return size() - 1;                                                                     \
+        }                                                                                          \
                                                                                                    \
-        static void initialize() { text(0); }                                                      \
+        static void initialize()                                                                   \
+        {                                                                                          \
+            text(0);                                                                               \
+        }                                                                                          \
                                                                                                    \
         class iterator                                                                             \
         {                                                                                          \
         public:                                                                                    \
             explicit iterator(int idx) : mIdx(idx) {}                                              \
-            bool operator==(const iterator& rhs) const { return mIdx == rhs.mIdx; }                \
-            bool operator!=(const iterator& rhs) const { return mIdx != rhs.mIdx; }                \
+            bool operator==(const iterator& rhs) const                                             \
+            {                                                                                      \
+                return mIdx == rhs.mIdx;                                                           \
+            }                                                                                      \
+            bool operator!=(const iterator& rhs) const                                             \
+            {                                                                                      \
+                return mIdx != rhs.mIdx;                                                           \
+            }                                                                                      \
             iterator& operator++()                                                                 \
             {                                                                                      \
                 if (mIdx <= getLastIndex())                                                        \
@@ -165,14 +246,23 @@ private:
                 --mIdx;                                                                            \
                 return *this;                                                                      \
             }                                                                                      \
-            NAME operator*() const { return NAME(mIdx); }                                          \
+            NAME operator*() const                                                                 \
+            {                                                                                      \
+                return NAME(mIdx);                                                                 \
+            }                                                                                      \
                                                                                                    \
         private:                                                                                   \
             int mIdx;                                                                              \
         };                                                                                         \
                                                                                                    \
-        static iterator begin() { return iterator(0); }                                            \
-        static iterator end() { return iterator(size()); }                                         \
+        static iterator begin()                                                                    \
+        {                                                                                          \
+            return iterator(0);                                                                    \
+        }                                                                                          \
+        static iterator end()                                                                      \
+        {                                                                                          \
+            return iterator(size());                                                               \
+        }                                                                                          \
                                                                                                    \
     private:                                                                                       \
         /* Returns nullptr when not found. */                                                      \
@@ -252,16 +342,37 @@ private:
         NAME(IndexTag, int index) : mIdx(index) {}                                                 \
                                                                                                    \
         NAME& operator=(const NAME& other) = default;                                              \
-        bool operator==(const NAME& rhs) const { return mIdx == rhs.mIdx; }                        \
-        bool operator!=(const NAME& rhs) const { return mIdx != rhs.mIdx; }                        \
-        bool operator==(ValueType value) const { return mIdx == findRelativeIndex_(value); }       \
-        bool operator!=(ValueType value) const { return mIdx != findRelativeIndex_(value); }       \
+        bool operator==(const NAME& rhs) const                                                     \
+        {                                                                                          \
+            return mIdx == rhs.mIdx;                                                               \
+        }                                                                                          \
+        bool operator!=(const NAME& rhs) const                                                     \
+        {                                                                                          \
+            return mIdx != rhs.mIdx;                                                               \
+        }                                                                                          \
+        bool operator==(ValueType value) const                                                     \
+        {                                                                                          \
+            return mIdx == findRelativeIndex_(value);                                              \
+        }                                                                                          \
+        bool operator!=(ValueType value) const                                                     \
+        {                                                                                          \
+            return mIdx != findRelativeIndex_(value);                                              \
+        }                                                                                          \
                                                                                                    \
-        int value() const { return getArray_()[getRelativeIndex()]; }                              \
-        int value() const volatile { return getArray_()[getRelativeIndex()]; }                     \
+        int value() const                                                                          \
+        {                                                                                          \
+            return getArray_()[getRelativeIndex()];                                                \
+        }                                                                                          \
+        int value() const volatile                                                                 \
+        {                                                                                          \
+            return getArray_()[getRelativeIndex()];                                                \
+        }                                                                                          \
         /* XXX: Bafflingly, there is no purely const-qualified version of operator int().  */      \
         /* This leads to suboptimal codegen in many places. */                                     \
-        operator int() const volatile { return value(); }                                          \
+        operator int() const volatile                                                              \
+        {                                                                                          \
+            return value();                                                                        \
+        }                                                                                          \
                                                                                                    \
         bool fromText(const sead::SafeString& name)                                                \
         {                                                                                          \
@@ -275,12 +386,27 @@ private:
             }                                                                                      \
             return false;                                                                          \
         }                                                                                          \
-        const char* text() const { return text(mIdx); }                                            \
-        const char* text() const volatile { return text(mIdx); }                                   \
-        static const char* text(int idx) { return text_(idx); }                                    \
+        const char* text() const                                                                   \
+        {                                                                                          \
+            return text(mIdx);                                                                     \
+        }                                                                                          \
+        const char* text() const volatile                                                          \
+        {                                                                                          \
+            return text(mIdx);                                                                     \
+        }                                                                                          \
+        static const char* text(int idx)                                                           \
+        {                                                                                          \
+            return text_(idx);                                                                     \
+        }                                                                                          \
                                                                                                    \
-        int getRelativeIndex() const { return mIdx; }                                              \
-        int getRelativeIndex() const volatile { return mIdx; }                                     \
+        int getRelativeIndex() const                                                               \
+        {                                                                                          \
+            return mIdx;                                                                           \
+        }                                                                                          \
+        int getRelativeIndex() const volatile                                                      \
+        {                                                                                          \
+            return mIdx;                                                                           \
+        }                                                                                          \
         void setRelativeIndex(int idx)                                                             \
         {                                                                                          \
             SEAD_ASSERT_MSG(u32(idx) < size(), "range over: %d, [%d - %d)", idx, 0, size());       \
@@ -291,22 +417,49 @@ private:
             SEAD_ASSERT_MSG(u32(idx) < size(), "range over: %d, [%d - %d)", idx, 0, size());       \
             mIdx = idx;                                                                            \
         }                                                                                          \
-        static int findRelativeIndex(ValueType value) { return findRelativeIndex_(value); }        \
+        static int findRelativeIndex(ValueType value)                                              \
+        {                                                                                          \
+            return findRelativeIndex_(value);                                                      \
+        }                                                                                          \
                                                                                                    \
-        const char* getTypeText() const { return #NAME; }                                          \
-        const char* getTypeText() const volatile { return #NAME; }                                 \
-        constexpr static int size() { return cCount; }                                             \
-        constexpr static int getSize() { return size(); }                                          \
-        constexpr static int getLastIndex() { return size() - 1; }                                 \
+        const char* getTypeText() const                                                            \
+        {                                                                                          \
+            return #NAME;                                                                          \
+        }                                                                                          \
+        const char* getTypeText() const volatile                                                   \
+        {                                                                                          \
+            return #NAME;                                                                          \
+        }                                                                                          \
+        constexpr static int size()                                                                \
+        {                                                                                          \
+            return cCount;                                                                         \
+        }                                                                                          \
+        constexpr static int getSize()                                                             \
+        {                                                                                          \
+            return size();                                                                         \
+        }                                                                                          \
+        constexpr static int getLastIndex()                                                        \
+        {                                                                                          \
+            return size() - 1;                                                                     \
+        }                                                                                          \
                                                                                                    \
-        static void initialize() { text(0); }                                                      \
+        static void initialize()                                                                   \
+        {                                                                                          \
+            text(0);                                                                               \
+        }                                                                                          \
                                                                                                    \
         class iterator                                                                             \
         {                                                                                          \
         public:                                                                                    \
             explicit iterator(int idx) : mIdx(idx) {}                                              \
-            bool operator==(const iterator& rhs) const { return mIdx == rhs.mIdx; }                \
-            bool operator!=(const iterator& rhs) const { return mIdx != rhs.mIdx; }                \
+            bool operator==(const iterator& rhs) const                                             \
+            {                                                                                      \
+                return mIdx == rhs.mIdx;                                                           \
+            }                                                                                      \
+            bool operator!=(const iterator& rhs) const                                             \
+            {                                                                                      \
+                return mIdx != rhs.mIdx;                                                           \
+            }                                                                                      \
             iterator& operator++()                                                                 \
             {                                                                                      \
                 if (mIdx > getLastIndex())                                                         \
@@ -325,16 +478,31 @@ private:
                 --mIdx;                                                                            \
                 return *this;                                                                      \
             }                                                                                      \
-            NAME operator*() const { return get(); }                                               \
-            NAME get() const { return NAME(IndexTag{}, mIdx); }                                    \
-            int getIndex() const { return mIdx; }                                                  \
+            NAME operator*() const                                                                 \
+            {                                                                                      \
+                return get();                                                                      \
+            }                                                                                      \
+            NAME get() const                                                                       \
+            {                                                                                      \
+                return NAME(IndexTag{}, mIdx);                                                     \
+            }                                                                                      \
+            int getIndex() const                                                                   \
+            {                                                                                      \
+                return mIdx;                                                                       \
+            }                                                                                      \
                                                                                                    \
         private:                                                                                   \
             int mIdx;                                                                              \
         };                                                                                         \
                                                                                                    \
-        static iterator begin() { return iterator(0); }                                            \
-        static iterator end() { return iterator(getArray_().size()); }                             \
+        static iterator begin()                                                                    \
+        {                                                                                          \
+            return iterator(0);                                                                    \
+        }                                                                                          \
+        static iterator end()                                                                      \
+        {                                                                                          \
+            return iterator(getArray_().size());                                                   \
+        }                                                                                          \
                                                                                                    \
     private:                                                                                       \
         class ValueArray                                                                           \
@@ -342,10 +510,19 @@ private:
         public:                                                                                    \
             ValueArray();                                                                          \
                                                                                                    \
-            s32 size() const { return mSize; }                                                     \
+            s32 size() const                                                                       \
+            {                                                                                      \
+                return mSize;                                                                      \
+            }                                                                                      \
                                                                                                    \
-            int& operator[](s32 idx) { return *get(idx); }                                         \
-            const int& operator[](s32 idx) const { return *get(idx); }                             \
+            int& operator[](s32 idx)                                                               \
+            {                                                                                      \
+                return *get(idx);                                                                  \
+            }                                                                                      \
+            const int& operator[](s32 idx) const                                                   \
+            {                                                                                      \
+                return *get(idx);                                                                  \
+            }                                                                                      \
                                                                                                    \
             int* get(s32 idx)                                                                      \
             {                                                                                      \

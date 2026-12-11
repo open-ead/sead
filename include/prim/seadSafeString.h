@@ -447,7 +447,7 @@ class HeapSafeStringBase : public BufferedSafeStringBase<T>
 {
 public:
     HeapSafeStringBase(Heap* heap, const SafeStringBase<T>& string, s32 alignment = sizeof(void*))
-        : BufferedSafeStringBase<T>(new (heap, alignment) T[string.calcLength() + 1](),
+        : BufferedSafeStringBase<T>(new(heap, alignment) T[string.calcLength() + 1](),
                                     string.calcLength() + 1)
     {
         this->copy(string);

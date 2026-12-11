@@ -54,7 +54,7 @@ void Color4f::adjustOverflow()
 }
 
 #define SEAD_COLOR4F_OPERATORS(OP, OP2)                                                            \
-    Color4f& Color4f::operator OP(const Color4f& rhs)                                              \
+    Color4f& Color4f::operator OP(const Color4f & rhs)                                             \
     {                                                                                              \
         r OP rhs.r;                                                                                \
         g OP rhs.g;                                                                                \
