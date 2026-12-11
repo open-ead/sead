@@ -68,6 +68,9 @@ protected:
 
     ControllerDefine::ControllerId mId;
 
+    inline const OffsetList<ControllerAddon>& getAddons() { return mAddons; }
+    inline const OffsetList<ControllerWrapperBase>& getWrappers() { return mWrappers; }
+
 private:
     ControllerMgr* mMgr;
     OffsetList<ControllerAddon> mAddons;
