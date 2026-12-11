@@ -13,8 +13,14 @@ public:
     {                                                                                              \
     public:                                                                                        \
         NAME(s32 v) : mValue(v) {}                                                                 \
-        s32 getValue() const { return mValue; }                                                    \
-        void setValue(s32 v) { mValue = v; }                                                       \
+        s32 getValue() const                                                                       \
+        {                                                                                          \
+            return mValue;                                                                         \
+        }                                                                                          \
+        void setValue(s32 v)                                                                       \
+        {                                                                                          \
+            mValue = v;                                                                            \
+        }                                                                                          \
                                                                                                    \
     private:                                                                                       \
         s32 mValue;                                                                                \

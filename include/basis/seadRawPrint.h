@@ -65,8 +65,7 @@ namespace detail
 #ifdef __GNUC__
 [[maybe_unused]] [[gnu::format(printf, 1, 2)]]
 #endif
-inline void
-CheckFormat(const char*, ...)
+inline void CheckFormat(const char*, ...)
 {
 }
 }  // namespace detail

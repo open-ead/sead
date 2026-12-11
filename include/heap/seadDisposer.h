@@ -54,7 +54,10 @@ public:                                                                         
         static SingletonDisposer_* sStaticDisposer;                                                \
     };                                                                                             \
                                                                                                    \
-    static CLASS* instance() { return sInstance; }                                                 \
+    static CLASS* instance()                                                                       \
+    {                                                                                              \
+        return sInstance;                                                                          \
+    }                                                                                              \
     static CLASS* createInstance(sead::Heap* heap);                                                \
     static void deleteInstance();                                                                  \
                                                                                                    \

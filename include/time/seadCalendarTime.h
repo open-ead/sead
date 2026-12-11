@@ -19,8 +19,14 @@ public:
     class NAME                                                                                     \
     {                                                                                              \
     public:                                                                                        \
-        NAME(u32 VARIABLE_NAME) { setValue(VARIABLE_NAME); }                                       \
-        u32 getValue() const { return mValue; }                                                    \
+        NAME(u32 VARIABLE_NAME)                                                                    \
+        {                                                                                          \
+            setValue(VARIABLE_NAME);                                                               \
+        }                                                                                          \
+        u32 getValue() const                                                                       \
+        {                                                                                          \
+            return mValue;                                                                         \
+        }                                                                                          \
         void setValue(u32 VARIABLE_NAME);                                                          \
                                                                                                    \
     private:                                                                                       \
