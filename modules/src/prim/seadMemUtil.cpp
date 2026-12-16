@@ -20,24 +20,28 @@ bool MemUtil::isHeap(const void* addr)
     return HeapMgr::instance() && HeapMgr::isContainedInAnyHeap(addr);
 }
 
-// NON_MATCHING: Clang optimizes the if (ptr) return 0; into if (ptr) return ptr;
 s32 MemUtil::checkFillType(const void* ptr_, size_t size)
 {
     const u8* ptr = static_cast<const u8*>(ptr_);
-    if (!ptr)
-        return 0;
-
-    const u8 value = *ptr;
-    if (size == 0)
-        return value == 0 ? 1 : 0;
-
-    size_t i = 1;
-    while (i < size)
+    if (ptr)
     {
-        if (value != ptr[i++])
-            return 0;
+        const u8 value = *ptr;
+        if (size == 0)
+            return value == 0 ? 1 : 0;
+
+        size_t i = 1;
+        while (true)
+        {
+            if (i >= size)
+                return value == 0 ? 1 : 0;
+            if (value != ptr[i++])
+                break;
+        }
     }
-    return value == 0 ? 1 : 0;
+#ifdef MATCHING_HACK_NX_CLANG
+    asm("");
+#endif
+    return 0;
 }
 
 // TODO: MemUtil::dumpMemoryBinary
